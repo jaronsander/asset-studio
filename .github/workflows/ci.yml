@@ -1,0 +1,33 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test-and-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: renderer/package-lock.json
+      - run: npm ci
+        working-directory: renderer
+      - run: npx playwright install --with-deps chromium
+        working-directory: renderer
+      - run: npm test
+        working-directory: renderer
+      - name: Smoke render all example specs
+        run: |
+          node renderer/render.mjs examples/sample-spec.json output/ci-carousel
+          node renderer/render.mjs examples/sample-single-spec.json output/ci-single
+          node renderer/render.mjs examples/sample-infographic-spec.json output/ci-infographic
+      - name: Assert outputs exist
+        run: |
+          test -f output/ci-carousel/carousel.pdf
+          test -f output/ci-carousel/slides/01-cover.png
+          test -f output/ci-single/image.png
+          test -f output/ci-infographic/infographic.png

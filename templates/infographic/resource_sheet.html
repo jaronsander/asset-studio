@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" class="infographic-page">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="{{brand_css}}" />
+  <link rel="stylesheet" href="{{frame_css}}" />
+</head>
+<body class="infographic-page">
+  <div class="frame infographic">
+    <div class="frame-spine"></div>
+
+    <header class="frame-masthead">
+      <div class="nameplate">
+        <img class="nameplate-logo" src="{{logo_url}}" alt="" />
+        <span>{{brand_name}}</span>
+      </div>
+      <div class="folio">{{category}}</div>
+    </header>
+
+    <main class="info-body">
+      <section class="info-title-block">
+        {{#if eyebrow}}<div class="eyebrow">{{eyebrow}}</div>{{/if}}
+        <h1 class="info-title">{{title}}</h1>
+        {{#if subtitle}}<p class="info-subtitle">{{subtitle}}</p>{{/if}}
+      </section>
+
+      <section class="info-cards">
+        {{#each cards}}
+          {{> (lookup . 'kind') }}
+        {{/each}}
+      </section>
+    </main>
+
+    <footer class="info-footer">
+      <div class="info-footer-slot left">
+        <span class="info-footer-icon">▢</span>
+        <span>{{footer.save}}</span>
+      </div>
+      <div class="info-footer-slot center">
+        {{footer.follow}}
+      </div>
+      <div class="info-footer-slot right">
+        <span class="info-footer-icon">⇄</span>
+        <span>{{footer.share}}</span>
+      </div>
+    </footer>
+
+    <div class="frame-texture"></div>
+  </div>
+</body>
+</html>

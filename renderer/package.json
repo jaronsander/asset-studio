@@ -1,0 +1,17 @@
+{
+  "name": "asset-studio-renderer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Deterministic carousel/single-image/infographic renderer. Reads spec.json, writes PNGs + PDF.",
+  "scripts": {
+    "render": "node render.mjs",
+    "test": "node --test gemini.test.mjs templates.test.mjs",
+    "install:browser": "npx playwright install chromium"
+  },
+  "dependencies": {
+    "handlebars": "^4.7.8",
+    "pdf-lib": "^1.17.1",
+    "playwright": "^1.50.0"
+  }
+}

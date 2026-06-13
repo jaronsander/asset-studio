@@ -1,0 +1,55 @@
+{
+  "draft_slug": "sample-meeting-audit",
+  "asset_type": "infographic",
+  "dimensions": { "w": 1080, "h": 1400 },
+  "slides": [
+    {
+      "n": 1,
+      "template": "resource_sheet",
+      "data": {
+        "eyebrow": "Reference Sheet · No. 01",
+        "category": "Operations",
+        "title": "The standing-meeting audit.",
+        "subtitle": "Four checks to run before you accept another recurring invite.",
+        "cards": [
+          {
+            "kind": "banner",
+            "title": "Most calendars are archaeology, not strategy.",
+            "body": "Recurring meetings outlive the problems they were created to solve. Audit them quarterly or they audit your week for you."
+          },
+          {
+            "kind": "standard",
+            "kicker": "Check 01",
+            "title": "Does it still have an owner?",
+            "body": "If nobody can name who decided this meeting should exist, it shouldn't.",
+            "callout": "Orphaned meetings are the first cut.",
+            "bullets": [
+              "Name the owner in the invite itself",
+              "No owner within one week — cancel it",
+              "Re-justify every recurring invite quarterly"
+            ]
+          },
+          {
+            "kind": "compare",
+            "left_title": "Kill it when",
+            "left_items": [
+              { "title": "Status could be a doc", "body": "If the meeting is people reading updates aloud, replace it with a written update.", "tag": "Async" },
+              { "title": "Half the room multitasks", "body": "Attention is the honest vote. Count laptops, not RSVPs." }
+            ],
+            "right_title": "Keep it when",
+            "right_items": [
+              { "title": "Decisions get made", "body": "A real decision per session is the strongest signal a meeting earns its slot.", "tag": "Live" },
+              { "title": "Conflict needs a room", "body": "Disagreement resolves faster face-to-face than in a comment thread." }
+            ]
+          }
+        ],
+        "footer": {
+          "save": "Save for your next calendar cleanup",
+          "follow": "Follow Your Brand for more field notes",
+          "share": "Share with a calendar martyr"
+        }
+      },
+      "image_brief": null
+    }
+  ]
+}

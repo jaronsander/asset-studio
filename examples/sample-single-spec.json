@@ -1,0 +1,18 @@
+{
+  "draft_slug": "sample-single-hook",
+  "asset_type": "single_image",
+  "dimensions": { "w": 1080, "h": 1350 },
+  "slides": [
+    {
+      "n": 1,
+      "template": "hook",
+      "data": {
+        "eyebrow": "Unpopular Opinion",
+        "headline": "Your roadmap isn't a strategy. It's a queue.",
+        "byline": "Your Brand",
+        "handle": "@yourbrand"
+      },
+      "image_brief": null
+    }
+  ]
+}

@@ -1,0 +1,230 @@
+/* ============================================================
+   ASSET STUDIO — BRAND STYLES (placeholder brand)
+   Canonical source of truth for colors & typography.
+   Run /brand-setup in Claude Code to replace these values
+   with your own brand — or edit them by hand.
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   COLOR TOKENS — Base Palette
+   ------------------------------------------------------------ */
+:root {
+  /* Base / Canvas */
+  --color-base:   #f5f4f0;
+  --color-base-light:  #fcfbf8;
+  --color-base-dark:   #e8e6df;
+
+  /* Primary brand color */
+  --color-primary: #1f3a5f;
+  --color-primary-mid:    #3a5a85;
+  --color-primary-light:  #6c8cb5;
+
+  /* Accent — attention / action */
+  --color-accent:       #b5542d;
+  --color-accent-light: #d4744e;
+
+  /* Text */
+  --color-text-dark:    #1d2129;
+  --color-text-muted:   #5f6158;
+
+  /* Border / Divider */
+  --color-border:       #c9c5b8;
+
+  /* Status Accents */
+  --color-status-ok:      #2e7d32;
+  --color-status-warn:    #b89020; /* not text-safe on canvas (2.7:1) — badges use a darker literal for text */
+  --color-status-error:   #b91c1c;
+  --color-status-amber:   #b89020;
+
+  /* --------------------------------------------------------
+     SEMANTIC COLOR ALIASES
+     -------------------------------------------------------- */
+
+  /* Backgrounds */
+  --bg-canvas:          var(--color-base);
+  --bg-surface:         var(--color-base-light);
+  --bg-surface-alt:     var(--color-base-dark);
+  --bg-header:          var(--color-primary);
+  --bg-accent:          var(--color-accent);
+
+  /* Foregrounds */
+  --fg-primary:         var(--color-text-dark);
+  --fg-secondary:       var(--color-text-muted);
+  --fg-inverse:         #fcfbf8;
+  --fg-brand:           var(--color-primary);
+  --fg-action:          var(--color-accent);
+
+  /* Interactive */
+  --interactive-primary:       var(--color-primary);
+  --interactive-primary-hover: var(--color-primary-mid);
+  --interactive-action:        var(--color-accent);
+  --interactive-action-hover:  var(--color-accent-light);
+
+  /* Borders */
+  --border-default: 1px solid var(--color-border);
+  --border-strong:  1px solid var(--color-primary);
+
+  /* Status */
+  --status-ok:    var(--color-status-ok);
+  --status-warn:  var(--color-status-warn);
+  --status-error: var(--color-status-error);
+
+  /* --------------------------------------------------------
+     TYPOGRAPHY TOKENS
+     -------------------------------------------------------- */
+
+  /* Font Families */
+  --font-display:   Georgia, 'Times New Roman', serif;
+  --font-ui:        Arial, Helvetica, sans-serif;
+  --font-mono:      'Courier New', Courier, monospace;
+  --font-accent:  Georgia, 'Times New Roman', serif;
+
+  /* Font Sizes */
+  --text-h1:      48px;
+  --text-h2:      34px;
+  --text-h3:      24px;
+  --text-body:    17px;
+  --text-meta:    13px;
+  --text-data:    15px;
+  --text-tiny:    11px;
+
+  /* Line Heights */
+  --leading-display: 1.15;
+  --leading-body:    1.6;
+  --leading-tight:   1.25;
+  --leading-mono:    1.5;
+
+  /* Letter Spacing */
+  --tracking-wide:   0.10em;
+  --tracking-wider:  0.14em;
+  --tracking-tight:  -0.01em;
+
+  /* Font Weights */
+  --weight-regular:  400;
+  --weight-semibold: 600;
+  --weight-bold:     700;
+
+  /* --------------------------------------------------------
+     SPACING SCALE (4px base)
+     -------------------------------------------------------- */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* --------------------------------------------------------
+     COMPONENT TOKENS
+     -------------------------------------------------------- */
+  --radius-sm:   2px;
+  --radius-md:   3px;
+  --radius-pill: 2px;
+
+  --shadow-card: 0 1px 3px rgba(0,0,0,0.06);
+  --shadow-none: none;
+
+  /* --------------------------------------------------------
+     SEMANTIC ELEMENT STYLES (used in HTML artifacts)
+     -------------------------------------------------------- */
+
+  --style-h1:    var(--weight-bold) var(--text-h1)/var(--leading-display) var(--font-display);
+  --style-h2:    var(--weight-bold) var(--text-h2)/var(--leading-display) var(--font-display);
+  --style-h3:    var(--weight-semibold) var(--text-h3)/var(--leading-tight) var(--font-display);
+  --style-body:  var(--weight-regular) var(--text-body)/var(--leading-body) var(--font-ui);
+  --style-label: var(--weight-bold) var(--text-meta)/1 var(--font-ui);
+  --style-data:  var(--weight-regular) var(--text-data)/var(--leading-mono) var(--font-mono);
+  --style-tiny:  var(--weight-bold) var(--text-tiny)/1 var(--font-ui);
+}
+
+/* ============================================================
+   GLOBAL ELEMENT DEFAULTS
+   ============================================================ */
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--fg-primary);
+  font-family: var(--font-ui);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1 { font: var(--style-h1); color: var(--fg-primary); letter-spacing: var(--tracking-tight); margin: 0 0 var(--space-4); }
+h2 { font: var(--style-h2); color: var(--fg-primary); letter-spacing: var(--tracking-tight); margin: 0 0 var(--space-3); }
+h3 { font: var(--style-h3); color: var(--fg-primary); margin: 0 0 var(--space-2); }
+p  { font: var(--style-body); color: var(--fg-primary); margin: 0 0 var(--space-4); }
+code, pre, .mono { font: var(--style-data); color: var(--fg-primary); }
+
+.label       { font: var(--style-label); text-transform: uppercase; letter-spacing: var(--tracking-wide);  color: var(--fg-secondary); }
+.label-tiny  { font: var(--style-tiny);  text-transform: uppercase; letter-spacing: var(--tracking-wider); color: var(--fg-secondary); }
+
+/* ============================================================
+   BUTTON BASE STYLES
+   ============================================================ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  border: none;
+  font: var(--style-label);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+  text-decoration: none;
+}
+
+.btn-primary { background: var(--color-primary); color: var(--fg-inverse); }
+.btn-primary:hover { background: var(--color-primary-mid); }
+
+.btn-action { background: var(--color-accent); color: var(--fg-inverse); }
+.btn-action:hover { background: var(--color-accent-light); }
+
+.btn-ghost { background: transparent; color: var(--color-primary); border: 1px solid var(--color-border); }
+.btn-ghost:hover { background: var(--color-base-dark); }
+
+/* ============================================================
+   CARD BASE STYLES
+   ============================================================ */
+
+.card {
+  background: var(--bg-surface);
+  border: var(--border-default);
+  border-radius: var(--radius-md);
+  padding: var(--space-4) var(--space-6);
+  box-shadow: var(--shadow-card);
+}
+
+/* ============================================================
+   STATUS BADGE STYLES
+   ============================================================ */
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font: var(--style-tiny);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+}
+
+.badge-ok    { background: #d4edcc;             color: #256428; /* darker than --color-status-ok for AA contrast on the tint */    border: 1px solid #a8d49a; }
+.badge-warn  { background: #f5e8b0;             color: #7a5e00;                   border: 1px solid #d4b84a; }
+.badge-error { background: #fce8e8;             color: var(--color-status-error); border: 1px solid #f0aaaa; }
+.badge-muted { background: var(--color-base-dark); color: var(--fg-secondary);    border: 1px solid var(--color-border); }
+
+/* ============================================================
+   TABLE BASE STYLES
+   ============================================================ */
+
+.data-table { width: 100%; border-collapse: collapse; font-size: var(--text-meta); font-family: var(--font-ui); }
+.data-table th { font: var(--style-tiny); text-transform: uppercase; letter-spacing: var(--tracking-wider); color: var(--fg-secondary); text-align: left; padding: var(--space-2) var(--space-3); border-bottom: var(--border-default); background: var(--bg-canvas); }
+.data-table td { padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--color-base-dark); color: var(--fg-primary); vertical-align: middle; }
+.data-table tr:nth-child(even) td { background: var(--bg-surface-alt); }
+.data-table td.mono { font-family: var(--font-mono); font-size: var(--text-data); }

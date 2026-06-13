@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="{{brand_css}}" />
+  <link rel="stylesheet" href="{{frame_css}}" />
+</head>
+<body>
+  <div class="frame">
+    <div class="frame-spine"></div>
+    <header class="frame-masthead">
+      <div class="nameplate">
+        <img class="nameplate-logo" src="{{logo_url}}" alt="" />
+        <span>{{brand_name}}</span>
+      </div>
+      <div class="folio">No. {{n}} / {{total}}</div>
+    </header>
+
+    <main class="frame-body">
+      {{#if kicker}}<div class="kicker">{{kicker}}</div>{{/if}}
+      <h2 class="content-headline">{{h}}</h2>
+      <p class="content-body">{{{body}}}</p>
+
+      <div class="frame-footer">
+        <div class="byline">{{byline}}</div>
+        <div class="swipe">&rarr;</div>
+      </div>
+    </main>
+
+    <div class="frame-texture"></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<div class="info-card info-card-compare">
+  <div class="info-compare-col info-compare-bad">
+    <div class="info-compare-header">{{left_title}}</div>
+    {{#each left_items}}
+      <div class="info-compare-item">
+        <div class="info-compare-item-title">{{title}}</div>
+        {{#if body}}<div class="info-compare-item-body">{{{body}}}</div>{{/if}}
+        {{#if tag}}<div class="info-compare-item-tag bad">{{tag}}</div>{{/if}}
+      </div>
+    {{/each}}
+  </div>
+  <div class="info-compare-col info-compare-good">
+    <div class="info-compare-header">{{right_title}}</div>
+    {{#each right_items}}
+      <div class="info-compare-item">
+        <div class="info-compare-item-title">{{title}}</div>
+        {{#if body}}<div class="info-compare-item-body">{{{body}}}</div>{{/if}}
+        {{#if tag}}<div class="info-compare-item-tag good">{{tag}}</div>{{/if}}
+      </div>
+    {{/each}}
+  </div>
+</div>

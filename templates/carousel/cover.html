@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="{{brand_css}}" />
+  <link rel="stylesheet" href="{{frame_css}}" />
+</head>
+<body>
+  <div class="frame">
+    <div class="frame-spine"></div>
+    <header class="frame-masthead">
+      <div class="nameplate">
+        <img class="nameplate-logo" src="{{logo_url}}" alt="" />
+        <span>{{brand_name}}</span>
+      </div>
+      <div class="folio">No. {{n}} / {{total}}</div>
+    </header>
+
+    {{#if hero_image}}
+      <div class="cover-hero" style="background-image: url('{{hero_image}}');"></div>
+      <div class="cover-text">
+        <div>
+          <div class="eyebrow">{{eyebrow}}</div>
+          <div class="rule"></div>
+          <h1 class="cover-headline">{{headline}}</h1>
+        </div>
+        <div class="frame-footer">
+          <div class="byline">{{byline}}</div>
+          <div class="swipe">Swipe &rarr;</div>
+        </div>
+      </div>
+    {{else}}
+      <div class="cover-text no-hero">
+        <div>
+          <div class="eyebrow">{{eyebrow}}</div>
+          <div class="rule"></div>
+          <h1 class="cover-headline">{{headline}}</h1>
+        </div>
+        <div class="frame-footer">
+          <div class="byline">{{byline}}</div>
+          <div class="swipe">Swipe &rarr;</div>
+        </div>
+      </div>
+    {{/if}}
+
+    <div class="frame-texture"></div>
+  </div>
+</body>
+</html>

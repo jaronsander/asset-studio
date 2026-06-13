@@ -1,0 +1,702 @@
+/* ============================================================
+   ASSET FRAME — shared structure for every rendered slide.
+   Defines the three continuous-signature elements (spine,
+   masthead, paper texture) plus an asset-specific type scale
+   optimized for 1080x1350 viewed at ~350px on mobile.
+   Pair with brand/styles.css (loaded first).
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
+
+:root {
+  /* Asset-only type scale. Brand/styles.css scale is for web UI
+     at 1x DPR; carousel slides need much bigger so they're legible
+     when LinkedIn downscales them to phone width. */
+  --asset-cover-headline:    108px;
+  --asset-cover-eyebrow:     22px;
+  --asset-content-kicker:    22px;
+  --asset-content-headline:  84px;
+  --asset-content-body:      42px;
+  --asset-cta-headline:      108px;
+  --asset-cta-body:          36px;
+  --asset-masthead:          22px;
+  --asset-byline:            22px;
+
+  --asset-body-font:         'EB Garamond', Georgia, 'Times New Roman', serif;
+
+  --asset-spine-width:       8px;
+  --asset-pad-x:             104px;
+  --asset-pad-y:             104px;
+  --asset-masthead-h:        100px;
+}
+
+/* ---------- the slide frame ---------- */
+
+html, body { margin: 0; padding: 0; width: 1080px; height: 1350px; overflow: hidden; }
+/* Infographic pages auto-size — body/html must grow with content
+   rather than clipping at the fixed-slide 1350px. The template adds
+   this class to <body> (and <html>) when asset_type=infographic. */
+html.infographic-page, body.infographic-page { height: auto; overflow: visible; }
+
+.frame {
+  position: relative;
+  width: 1080px;
+  height: 1350px;
+  background: var(--bg-canvas);
+  color: var(--color-text-dark);
+  font-family: var(--font-ui);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* ---------- accent spine, the magazine-spine signature ---------- */
+
+.frame-spine {
+  position: absolute;
+  top: 0; bottom: 0; left: 0;
+  width: var(--asset-spine-width);
+  background: var(--color-accent);
+  z-index: 3;
+}
+
+/* ---------- paper-grain texture, subtle continuous flair ---------- */
+
+.frame-texture {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.07;
+  mix-blend-mode: multiply;
+  z-index: 2;
+  background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.7 0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 400px 400px;
+}
+
+/* ---------- masthead bar at top of every slide ---------- */
+
+.frame-masthead {
+  position: absolute;
+  top: 0;
+  left: var(--asset-spine-width);
+  right: 0;
+  height: var(--asset-masthead-h);
+  padding: 0 var(--asset-pad-x);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--color-border);
+  z-index: 1;
+}
+.frame-masthead .nameplate {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: var(--asset-masthead);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-text-dark);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.frame-masthead .nameplate-logo {
+  display: inline-block;
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.frame-masthead .folio {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-size: 28px;
+  color: var(--color-text-muted);
+  letter-spacing: 0.02em;
+}
+
+/* ---------- content area below masthead ---------- */
+
+.frame-body {
+  position: absolute;
+  top: var(--asset-masthead-h);
+  left: var(--asset-spine-width);
+  right: 0;
+  bottom: 0;
+  padding: var(--asset-pad-y) var(--asset-pad-x);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  z-index: 1;
+}
+
+/* ---------- shared inline elements ---------- */
+
+.eyebrow {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: var(--asset-cover-eyebrow);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--color-accent);
+  margin: 0;
+}
+.kicker {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: var(--asset-content-kicker);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--color-accent);
+  margin: 0;
+}
+.rule {
+  width: 88px;
+  height: 8px;
+  background: var(--color-accent);
+  margin: 24px 0 0;
+}
+.byline {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: var(--asset-byline);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--color-text-muted);
+}
+.swipe {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: var(--asset-byline);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--color-accent);
+}
+.frame-footer {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--color-border);
+  padding-top: 24px;
+}
+
+/* ---------- cover-specific ---------- */
+
+.cover-hero {
+  position: absolute;
+  top: var(--asset-masthead-h);
+  left: var(--asset-spine-width);
+  right: 0;
+  height: 620px;
+  background-color: var(--color-primary);
+  background-size: cover;
+  background-position: center;
+  z-index: 0;
+}
+.cover-hero::after {
+  /* soft fade from hero into canvas so type reads cleanly */
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 140px;
+  /* rgba stops mirror --color-base (#f5f4f0) — update if you change the canvas color */
+  background: linear-gradient(to bottom, rgba(245,244,240,0) 0%, var(--color-base) 100%);
+}
+.cover-text {
+  position: absolute;
+  left: var(--asset-spine-width);
+  right: 0;
+  top: 680px;
+  bottom: 0;
+  padding: 28px var(--asset-pad-x) var(--asset-pad-y);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  z-index: 1;
+}
+.cover-text.no-hero {
+  top: var(--asset-masthead-h);
+  padding-top: var(--asset-pad-y);
+  justify-content: space-between;
+}
+.cover-headline {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--asset-cover-headline);
+  line-height: 1.0;
+  letter-spacing: -0.022em;
+  color: var(--color-text-dark);
+  margin: 24px 0 0;
+  max-width: 940px;
+  text-wrap: balance;
+}
+
+/* ---------- content-specific ---------- */
+
+.content-headline {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--asset-content-headline);
+  line-height: 1.06;
+  letter-spacing: -0.018em;
+  color: var(--color-text-dark);
+  margin: 32px 0 64px;
+  max-width: 860px;
+}
+.content-body {
+  font-family: var(--asset-body-font);
+  font-weight: 400;
+  font-size: var(--asset-content-body);
+  line-height: 1.5;
+  color: var(--color-text-dark);
+  margin: 0;
+  max-width: 820px;
+}
+.content-body em {
+  color: var(--color-accent);
+  font-style: italic;
+  font-weight: 500;
+}
+
+/* ---------- cta-specific (canvas surface + primary inset panel) ---------- */
+
+.cta-headline {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--asset-cta-headline);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  color: var(--color-text-dark);
+  margin: 24px 0 0;
+  max-width: 880px;
+}
+.cta-panel {
+  margin-top: 64px;
+  background: var(--color-primary);
+  color: var(--fg-inverse);
+  border-radius: 4px;
+  padding: 48px 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  position: relative;
+  overflow: hidden;
+}
+.cta-panel::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; bottom: 0;
+  width: 8px;
+  background: var(--color-accent);
+}
+.cta-panel-text {
+  font-family: var(--asset-body-font);
+  font-weight: 500;
+  font-size: var(--asset-cta-body);
+  line-height: 1.32;
+  color: var(--fg-inverse);
+  flex: 1;
+}
+.cta-panel-pill {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  background: var(--color-accent);
+  color: var(--fg-inverse);
+  padding: 18px 28px;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+/* ---------- answers: one dense slide, bulleted answer key ---------- */
+
+.answer-headline {
+  font-size: 64px;
+  margin: 24px 0 8px;
+}
+.answer-list {
+  list-style: none;
+  margin: 32px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  max-width: 880px;
+}
+.answer-list li {
+  position: relative;
+  padding-left: 42px;
+  font-family: var(--asset-body-font);
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 1.36;
+  color: var(--color-text-dark);
+}
+.answer-list li::before {
+  content: '\2192';   /* → */
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--color-accent);
+  font-weight: 700;
+}
+.answer-list .a-label {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 26px;
+  letter-spacing: 0.02em;
+  color: var(--color-primary);
+}
+
+/* ============================================================
+   INFOGRAPHIC — dense, scan-friendly, card-based resource sheet.
+   Sans-serif body for scanning density. Card grid replaces the
+   single-narrative-column layout of carousels.
+   ============================================================ */
+
+.frame.infographic {
+  height: auto;
+  background: var(--bg-canvas);
+  overflow: visible; /* let content expand the frame */
+  /* Reserve space for absolute-positioned masthead via padding
+     instead of margin-top on the first child — prevents the
+     child's margin from collapsing through the frame and offsetting
+     it from y=0 in the viewport. */
+  padding-top: var(--asset-masthead-h);
+}
+.frame.infographic .frame-masthead .folio {
+  font-family: var(--font-ui);
+  font-style: normal;
+  font-size: 18px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* Infographic body flows (vs absolute) so content can push frame height.
+   No margin-top here — the frame's padding-top reserves masthead space. */
+.info-body {
+  position: relative;
+  margin-left: var(--asset-spine-width);
+  padding: 56px 56px 24px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  z-index: 1;
+}
+
+.info-title-block { display: flex; flex-direction: column; gap: 12px; }
+.info-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 72px;
+  line-height: 1.04;
+  letter-spacing: -0.018em;
+  color: var(--color-text-dark);
+  margin: 0;
+}
+.info-subtitle {
+  font-family: var(--font-ui);
+  font-size: 24px;
+  line-height: 1.4;
+  color: var(--color-text-muted);
+  margin: 0;
+  max-width: 820px;
+}
+
+.info-cards { display: flex; flex-direction: column; gap: 18px; }
+
+/* ---------- card: banner (full-width, accent highlight) ---------- */
+
+.info-card-banner {
+  background: var(--color-accent);
+  color: var(--fg-inverse);
+  padding: 28px 32px;
+  border-radius: 4px;
+  position: relative;
+}
+.info-card-banner-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 38px;
+  line-height: 1.1;
+  margin-bottom: 6px;
+}
+.info-card-banner-body {
+  font-family: var(--font-ui);
+  font-size: 20px;
+  line-height: 1.4;
+  color: var(--fg-inverse);
+  opacity: 0.96;
+}
+
+/* ---------- card: standard (dashed accent border, field-guide feel) ---------- */
+
+.info-card-standard {
+  border: 2px dashed var(--color-accent);
+  background: var(--bg-canvas);
+  padding: 24px 28px;
+  border-radius: 6px;
+}
+.info-card-kicker {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: 6px;
+}
+.info-card-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--color-text-dark);
+  margin-bottom: 12px;
+}
+.info-card-body {
+  font-family: var(--font-ui);
+  font-size: 19px;
+  line-height: 1.45;
+  color: var(--color-text-dark);
+}
+.info-card-bullets {
+  margin: 12px 0 0;
+  padding: 0 0 0 0;
+  list-style: none;
+  font-family: var(--font-ui);
+  font-size: 19px;
+  line-height: 1.5;
+  color: var(--color-text-dark);
+}
+.info-card-bullets li {
+  position: relative;
+  padding-left: 24px;
+  margin-bottom: 6px;
+}
+.info-card-bullets li::before {
+  content: '→';
+  color: var(--color-accent);
+  position: absolute;
+  left: 0;
+  font-weight: 700;
+}
+.info-card-callout {
+  margin-top: 16px;
+  padding: 12px 18px;
+  background: var(--color-base-dark);
+  border-left: 4px solid var(--color-accent);
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--color-text-dark);
+  border-radius: 2px;
+}
+
+/* ---------- card: compare (2-column, semantic colors) ---------- */
+
+.info-card-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.info-compare-col {
+  border: 2px dashed var(--color-border);
+  border-radius: 6px;
+  padding: 20px 22px;
+}
+.info-compare-bad { background: #fbe6dc; border-color: var(--color-accent); }
+.info-compare-good { background: #e6efd9; border-color: var(--color-primary-mid); }
+
+.info-compare-header {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 22px;
+  margin-bottom: 14px;
+  text-align: center;
+  color: var(--color-text-dark);
+}
+.info-compare-bad  .info-compare-header { color: var(--color-accent); }
+.info-compare-good .info-compare-header { color: var(--color-primary); }
+
+.info-compare-item {
+  padding: 12px 0;
+  border-top: 1px solid rgba(0,0,0,0.08);
+}
+.info-compare-item:first-of-type { border-top: 0; padding-top: 4px; }
+
+.info-compare-item-title {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1.25;
+  color: var(--color-text-dark);
+  margin-bottom: 4px;
+}
+.info-compare-item-body {
+  font-family: var(--font-ui);
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--color-text-dark);
+}
+.info-compare-item-tag {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 3px 8px;
+  border-radius: 2px;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.info-compare-item-tag.bad  { background: var(--color-accent);       color: var(--fg-inverse); }
+.info-compare-item-tag.good { background: var(--color-primary); color: var(--fg-inverse); }
+
+/* ---------- footer: 3-slot save / follow / share bar ---------- */
+
+.info-footer {
+  position: relative;
+  margin-left: var(--asset-spine-width);
+  height: 88px;
+  padding: 0 56px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  background: var(--bg-canvas);
+  border-top: 1px solid var(--color-border);
+  z-index: 1;
+}
+.info-footer-slot {
+  font-family: var(--font-ui);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.info-footer-slot.center {
+  background: var(--color-accent);
+  color: var(--fg-inverse);
+  padding: 12px 22px;
+  border-radius: 2px;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  font-size: 15px;
+  font-weight: 700;
+}
+.info-footer-icon { font-size: 18px; color: var(--color-accent); }
+
+/* ---------- single-image hook ---------- */
+
+.hook-headline {
+  font-family: var(--font-accent);
+  font-weight: 400;
+  font-size: 140px;
+  line-height: 1.0;
+  letter-spacing: -0.01em;
+  color: var(--color-text-dark);
+  margin: 0;
+  max-width: 920px;
+}
+
+/* ---------- content-stat: giant number + caption ---------- */
+
+.stat-body { justify-content: center; }
+.stat-figure {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  margin: 32px 0 64px;
+}
+.stat-number {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 320px;
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+  color: var(--color-text-dark);
+}
+.stat-label {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 32px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  max-width: 860px;
+}
+.stat-caption {
+  margin-top: 16px;
+  max-width: 820px;
+}
+
+/* ---------- content-icon: SVG icon + headline + body ---------- */
+
+.icon-body { justify-content: flex-start; }
+.icon-art {
+  width: 160px;
+  height: 160px;
+  color: var(--color-primary);
+  margin: 24px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.icon-art svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.icon-headline {
+  margin-top: 48px;
+}
+
+/* ---------- content-diagram: generated mini-diagram in top half ---------- */
+
+.diagram-art {
+  position: absolute;
+  top: var(--asset-masthead-h);
+  left: var(--asset-spine-width);
+  right: 0;
+  height: 540px;
+  background-color: var(--color-base-dark);
+  background-size: cover;
+  background-position: center;
+  z-index: 0;
+}
+.diagram-art::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 120px;
+  /* rgba stops mirror --color-base (#f5f4f0) — update if you change the canvas color */
+  background: linear-gradient(to bottom, rgba(245,244,240,0) 0%, var(--color-base) 100%);
+}
+.diagram-body.has-diagram {
+  position: absolute;
+  top: 600px;
+  left: var(--asset-spine-width);
+  right: 0;
+  bottom: 0;
+  padding: 24px var(--asset-pad-x) var(--asset-pad-y);
+  z-index: 1;
+}
+.diagram-headline {
+  font-size: 64px;
+  margin: 24px 0 32px;
+}
+.diagram-body.has-diagram .content-body {
+  font-size: 34px;
+  line-height: 1.45;
+}

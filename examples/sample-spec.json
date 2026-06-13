@@ -1,0 +1,67 @@
+{
+  "draft_slug": "sample-onboarding-leaks",
+  "asset_type": "carousel",
+  "dimensions": { "w": 1080, "h": 1350 },
+  "slides": [
+    {
+      "n": 1,
+      "template": "cover",
+      "data": {
+        "eyebrow": "Field Notes",
+        "headline": "5 signs your onboarding is leaking users.",
+        "byline": "Your Brand"
+      },
+      "image_brief": null
+    },
+    {
+      "n": 2,
+      "template": "content",
+      "data": {
+        "kicker": "Sign 01",
+        "h": "Nobody reaches the aha moment.",
+        "body": "Your activation event is buried four screens deep. Users don't quit because the product is bad — they quit because they never saw it work.",
+        "byline": "Your Brand"
+      },
+      "image_brief": null
+    },
+    {
+      "n": 3,
+      "template": "content-stat",
+      "data": {
+        "kicker": "Sign 02",
+        "stat": "70%",
+        "stat_label": "of churn happens before day 7",
+        "body": "If week one is silent, week four is gone. The fix isn't more email — it's a shorter path to the first win.",
+        "byline": "Your Brand"
+      },
+      "image_brief": null
+    },
+    {
+      "n": 4,
+      "template": "answers",
+      "data": {
+        "kicker": "The fix",
+        "h": "Three questions to ask this week.",
+        "answers": [
+          { "label": "01", "text": "What is the single action that predicts retention?" },
+          { "label": "02", "text": "How many steps stand between signup and that action?" },
+          { "label": "03", "text": "Which of those steps could you delete tomorrow?" }
+        ],
+        "byline": "Your Brand"
+      },
+      "image_brief": null
+    },
+    {
+      "n": 5,
+      "template": "cta",
+      "data": {
+        "eyebrow": "Next Step",
+        "h": "Audit your own first run.",
+        "cta_text": "Sign up for your product with a fresh account and time how long the first win takes.",
+        "cta_label": "Save this checklist",
+        "byline": "Your Brand"
+      },
+      "image_brief": null
+    }
+  ]
+}
